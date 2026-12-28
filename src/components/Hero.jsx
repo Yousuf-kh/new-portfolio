@@ -1,66 +1,28 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { SECTIONS } from '../data/sections';
 
-const SPRING = { type: 'spring', stiffness: 280, damping: 28 };
+const TAB_TRANSITION = {
+	layout: {
+		duration: 0.42,
+		ease: [0.22, 1, 0.36, 1],
+	},
+};
 
-const SECTIONS = [
-	{
-		id: 'work',
-		num: '01',
-		title: 'WORK',
-		path: '/work',
-		color: '#FF7A4D',
-		tagBg: '#9AA5D9',
-		side: 'left',
-		sticker: '✳',
-		stickerBg: '#B6B4FF',
-		meta: 'CASE 01 // UI',
-	},
-	{
-		id: 'archive',
-		num: '02',
-		title: 'ARCHIVE',
-		path: '/archive',
-		color: '#FFF1A8',
-		tagBg: '#FF7A4D',
-		side: 'right',
-		sticker: '♻',
-		stickerBg: '#FF7A4D',
-		meta: '2024 — 2026',
-	},
-	{
-		id: 'about',
-		num: '03',
-		title: 'ABOUT',
-		path: '/about',
-		color: '#C9E7F8',
-		tagBg: '#9EF08A',
-		side: 'left',
-		sticker: 'YK',
-		stickerBg: '#9EF08A',
-		meta: 'FULL-STACK & MENTOR',
-	},
-	{
-		id: 'contact',
-		num: '04',
-		title: 'CONTACT',
-		path: '/contact',
-		color: '#F9CDDC',
-		tagBg: '#B8E6F0',
-		side: 'right',
-		sticker: '✉',
-		stickerBg: '#B8E6F0',
-		meta: 'TASHKENT / REMOTE',
-	},
-];
+export default function Hero({ onSelectSection, skipReturnFlight = false }) {
+	const [layoutReady, setLayoutReady] = useState(!skipReturnFlight);
 
-export default function Hero({ onSelectSection }) {
+	useEffect(() => {
+		if (layoutReady) return;
+		const timer = setTimeout(() => setLayoutReady(true), 620);
+		return () => clearTimeout(timer);
+	}, [layoutReady]);
+
 	return (
 		<section className='yk-hero' aria-label='Portfolio sections'>
 			<style>{css}</style>
 
-			{/* Qalam teksturasi: chiziq chetlarini biroz "g'adir-budur" qiladi */}
 			<svg width='0' height='0' style={{ position: 'absolute' }} aria-hidden='true'>
 				<filter id='yk-pencil' filterUnits='userSpaceOnUse' x='-10' y='-10' width='320' height='44'>
 					<feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' result='noise' />
@@ -76,47 +38,71 @@ export default function Hero({ onSelectSection }) {
 
 			<nav className='yk-folders'>
 				{SECTIONS.map((s, i) => (
-					<Link
+					<motion.div
 						key={s.id}
-						to={s.path}
-						onClick={() => onSelectSection?.(s.id)}
-						className={`yk-folder yk-folder--${s.side}`}
-						style={{ '--c': s.color, '--tag': s.tagBg, '--badge': s.stickerBg, '--i': i + 1 }}
+						className={`yk-folder-slot yk-folder-slot--${s.side}`}
+						style={{ '--i': i + 1 }}
+						initial={skipReturnFlight ? { y: 42, opacity: 0 } : false}
+						animate={{ y: 0, opacity: 1 }}
+						transition={{
+							duration: 0.42,
+							delay: skipReturnFlight ? i * 0.055 : 0,
+							ease: [0.22, 1, 0.36, 1],
+						}}
 					>
-						<motion.span
-							layoutId={`nav-pill-${s.id}`}
-							transition={SPRING}
-							className='yk-folder__tab'
+						<Link
+							to={s.path}
+							onClick={() => onSelectSection?.(s.id)}
+							className={`yk-folder yk-folder--${s.side}`}
+							style={{ '--c': s.color, '--tag': s.tagBg, '--badge': s.stickerBg }}
 						>
-							<motion.span layout='position' className='yk-folder__num'>
-								{s.num}
-							</motion.span>
-							<motion.span layout='position' className='yk-folder__title'>
-								{s.title}
-								<svg
-									className='yk-folder__pencil'
-									viewBox='0 0 300 24'
-									preserveAspectRatio='none'
-									aria-hidden='true'
-								>
-									<g filter='url(#yk-pencil)'>
-										<path pathLength='1' d='M5 13 C 70 8, 150 16, 295 9' />
-										<path pathLength='1' d='M18 18 C 100 13, 190 19, 282 14' />
-									</g>
-								</svg>
-							</motion.span>
-						</motion.span>
+							<span className='yk-folder__tab'>
+								<motion.span
+									layoutId={layoutReady ? `tab-bg-${s.id}` : undefined}
+									transition={TAB_TRANSITION}
+									style={{
+										backgroundColor: s.color,
+										borderTopLeftRadius: 32,
+										borderTopRightRadius: 32,
+									}}
+									className='pointer-events-none absolute inset-0 z-0'
+								/>
 
-						<span className='yk-folder__body'>
-							<span className='yk-folder__sticker' aria-hidden='true'>
-								{s.sticker}
+								<motion.span
+									layoutId={layoutReady ? `tab-label-${s.id}` : undefined}
+									layout={layoutReady ? 'position' : false}
+									transition={TAB_TRANSITION}
+									className='yk-folder__label relative z-10 inline-flex items-center'
+								>
+									<span className='yk-folder__num'>{s.num}</span>
+									<span className='yk-folder__title'>
+										{s.title}
+										<svg
+											className='yk-folder__pencil'
+											viewBox='0 0 300 24'
+											preserveAspectRatio='none'
+											aria-hidden='true'
+										>
+											<g filter='url(#yk-pencil)'>
+												<path pathLength='1' d='M5 13 C 70 8, 150 16, 295 9' />
+												<path pathLength='1' d='M18 18 C 100 13, 190 19, 282 14' />
+											</g>
+										</svg>
+									</span>
+								</motion.span>
 							</span>
-							<span className='yk-folder__card'>
-								<span className='yk-folder__card-top'>{s.title}</span>
-								<span className='yk-folder__card-meta'>{s.meta}</span>
+
+							<span className='yk-folder__body'>
+								<span className='yk-folder__sticker' aria-hidden='true'>
+									{s.sticker}
+								</span>
+								<span className='yk-folder__card'>
+									<span className='yk-folder__card-top'>{s.title}</span>
+									<span className='yk-folder__card-meta'>{s.meta}</span>
+								</span>
 							</span>
-						</span>
-					</Link>
+						</Link>
+					</motion.div>
 				))}
 			</nav>
 		</section>
@@ -128,34 +114,36 @@ const css = `
 
 .yk-hero {
   position: relative;
-  overflow: hidden;
+  overflow: clip;
   background: #F4F4F4;
   color: #111111;
   border-bottom: 1px solid #111111;
   font-family: "Space Mono", ui-monospace, SFMono-Regular, monospace;
 }
-/* Vite shablonidagi yon bo'shliqlarni bekor qiladi */
 body { margin: 0; display: block; }
 #root { width: 100%; max-width: none; margin: 0; padding: 0; border: 0; }
 
 .yk-hero { width: 100%; }
 .yk-folders { padding: 92px 0 28px; }
 
-/* Blok */
-.yk-folder {
+.yk-folder-slot {
   position: relative;
   z-index: calc(10 + var(--i));
-  display: block;
   height: 136px;
   margin-top: -16px;
+}
+.yk-folder-slot:first-child { margin-top: 0; }
+
+.yk-folder {
+  position: relative;
+  display: block;
+  height: 100%;
   background: var(--c);
   color: #111111;
   text-decoration: none;
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
 }
-.yk-folder:first-child { margin-top: 0; }
 
-/* HOVER: blok ko'tariladi va rangi yorqinlashadi */
 .yk-folder:hover,
 .yk-folder:focus-visible {
   transform: translateY(-10px);
@@ -163,21 +151,19 @@ body { margin: 0; display: block; }
   outline: none;
 }
 
-/* Tab */
 .yk-folder__tab {
   position: absolute;
   bottom: calc(100% - 1px);
   display: inline-flex;
   align-items: center;
-  gap: 14px;
   min-width: clamp(240px, 34%, 460px);
   height: 62px;
   padding: 12px 28px 6px;
   box-sizing: border-box;
   border-radius: 32px 32px 0 0;
-  background: var(--c);
   white-space: nowrap;
 }
+.yk-folder__label { gap: 14px; }
 .yk-folder--left .yk-folder__tab { left: 5%; }
 .yk-folder--right .yk-folder__tab { right: 5%; }
 
@@ -218,7 +204,6 @@ body { margin: 0; display: block; }
   letter-spacing: 0.12em;
 }
 
-/* QALAM CHIZIG'I */
 .yk-folder__pencil {
   position: absolute;
   left: -4px;
@@ -231,10 +216,10 @@ body { margin: 0; display: block; }
 .yk-folder__pencil path {
   fill: none;
   stroke: #111111;
-  stroke-width: 8;            /* qalinligi */
+  stroke-width: 8;
   stroke-linecap: round;
   stroke-dasharray: 1 2;
-  stroke-dashoffset: 1.01;    /* yashirin holat */
+  stroke-dashoffset: 1.01;
   opacity: 0;
   transition: stroke-dashoffset 0.45s ease, opacity 0.1s ease;
 }
@@ -242,13 +227,13 @@ body { margin: 0; display: block; }
 
 .yk-folder:hover .yk-folder__pencil path,
 .yk-folder:focus-visible .yk-folder__pencil path {
-  stroke-dashoffset: 0;       /* chiziq chizilib chiqadi */
+  stroke-dashoffset: 0;
   opacity: 0.92;
 }
 .yk-folder:hover .yk-folder__pencil path + path,
 .yk-folder:focus-visible .yk-folder__pencil path + path {
   opacity: 0.6;
-  transition-delay: 0.25s;    /* ikkinchi shtrix keyinroq */
+  transition-delay: 0.25s;
 }
 
 .yk-folder__body {
@@ -308,27 +293,25 @@ body { margin: 0; display: block; }
   }
 }
 
-/* To'liq kenglik */
 html, body { overflow-x: clip; }
 body { margin: 0 !important; display: block !important; }
 #root { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
 .yk-hero { width: 100vw; margin-left: calc(50% - 50vw); }
 
-/* MOBIL VERSIYA */
 @media (max-width: 640px) {
   .yk-folders { padding: 50px 0 0; }
-  .yk-folder { height: 112px; }
+  .yk-folder-slot { height: 112px; }
 
-  .yk-folder__tab { min-width: 0; height: 38px; padding: 6px 14px 2px; gap: 8px; border-radius: 16px 16px 0 0; }
+  .yk-folder__tab { min-width: 0; height: 38px; padding: 6px 14px 2px; border-radius: 16px 16px 0 0; }
+  .yk-folder__label { gap: 8px; }
   .yk-folder__tab::before, .yk-folder__tab::after { width: 16px; height: 16px; }
   .yk-folder__tab::before { -webkit-mask: radial-gradient(circle 16px at 0 0, transparent 15.5px, #000 16px); mask: radial-gradient(circle 16px at 0 0, transparent 15.5px, #000 16px); }
   .yk-folder__tab::after { -webkit-mask: radial-gradient(circle 16px at 100% 0, transparent 15.5px, #000 16px); mask: radial-gradient(circle 16px at 100% 0, transparent 15.5px, #000 16px); }
 
-  /* Zinapoya: har bir sarlavhaning o'z joyi */
-  .yk-folder:nth-child(1) .yk-folder__tab { left: 8%; right: auto; }
-  .yk-folder:nth-child(2) .yk-folder__tab { left: 24%; right: auto; }
-  .yk-folder:nth-child(3) .yk-folder__tab { left: auto; right: 22%; }
-  .yk-folder:nth-child(4) .yk-folder__tab { left: auto; right: 8%; }
+  .yk-folder-slot:nth-child(1) .yk-folder__tab { left: 8%; right: auto; }
+  .yk-folder-slot:nth-child(2) .yk-folder__tab { left: 24%; right: auto; }
+  .yk-folder-slot:nth-child(3) .yk-folder__tab { left: auto; right: 22%; }
+  .yk-folder-slot:nth-child(4) .yk-folder__tab { left: auto; right: 8%; }
 
   .yk-folder__num { padding: 1px 4px; font-size: 0.85rem; }
   .yk-folder__title { font-size: 1rem; letter-spacing: 0.06em; }
@@ -340,16 +323,13 @@ body { margin: 0 !important; display: block !important; }
   .yk-folder__card { padding: 6px 10px; }
 }
 
-/* HERO SAHIFA PASTIGA YOPISHADI (footer undan keyin keladi) */
 :has(> .yk-hero) { display: flex !important; flex-direction: column; min-height: 100vh; min-height: 100svh; }
 .yk-hero { margin-top: auto; flex-shrink: 0; border-bottom: 0; }
 .yk-folders { padding-bottom: 0 !important; }
-/* hover paytida pastda tirqish ochilmasligi uchun oxirgi blok biroz uzunroq */
-.yk-folder:last-child { height: 152px; margin-bottom: -16px; }
+.yk-folder-slot:last-child { height: 152px; margin-bottom: -16px; }
 
 @media (max-width: 640px) {
-  .yk-folder:last-child { height: 128px; }
-  /* oq kartochkalar: 1-o'ngda, 2-chapda, 3-o'ngda, 4-chapda */
-  .yk-folder:nth-child(even) .yk-folder__body { flex-direction: row-reverse; }
+  .yk-folder-slot:last-child { height: 128px; }
+  .yk-folder-slot:nth-child(even) .yk-folder__body { flex-direction: row-reverse; }
 }
 `;

@@ -1,40 +1,69 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/#%';
 
-export function ScrambleHeading({ text, className = '' }) {
-	const [output, setOutput] = useState(text);
+function ScrambleChar({ char }) {
+	const [displayChar, setDisplayChar] = useState(char);
+	const intervalRef = useRef(null);
+	const timeoutRef = useRef(null);
 
 	useEffect(() => {
-		let frame = 0;
-		const total = text.length;
+		setDisplayChar(char);
+	}, [char]);
 
-		const timer = setInterval(() => {
-			const next = text
-				.split('')
-				.map((char, idx) => {
-					if (char === ' ') return ' ';
-					if (idx < frame) return char;
-					if (idx <= frame + 1) {
-						return CHARS[Math.floor(Math.random() * CHARS.length)];
-					}
-					return '';
-				})
-				.join('');
+	useEffect(() => {
+		return () => {
+			clearInterval(intervalRef.current);
+			clearTimeout(timeoutRef.current);
+		};
+	}, []);
 
-			setOutput(next);
-			frame += 0.55;
+	if (char === ' ') {
+		return <span className='inline-block w-[0.35em]' aria-hidden='true' />;
+	}
 
-			if (frame >= total + 1) {
-				clearInterval(timer);
-				setOutput(text);
+	const scramble = () => {
+		clearInterval(intervalRef.current);
+		clearTimeout(timeoutRef.current);
+
+		let ticks = 0;
+		const totalTicks = 7;
+		intervalRef.current = setInterval(() => {
+			ticks += 1;
+			setDisplayChar(CHARS[Math.floor(Math.random() * CHARS.length)]);
+
+			if (ticks >= totalTicks) {
+				clearInterval(intervalRef.current);
+				setDisplayChar(char);
 			}
-		}, 32);
+		}, 45);
 
-		return () => clearInterval(timer);
-	}, [text]);
+		timeoutRef.current = setTimeout(() => {
+			clearInterval(intervalRef.current);
+			setDisplayChar(char);
+		}, totalTicks * 45 + 60);
+	};
 
-	return <h1 className={`font-mono uppercase tracking-[0.08em] ${className}`}>{output}</h1>;
+	return (
+		<span
+			onMouseEnter={scramble}
+			onFocus={scramble}
+			tabIndex={0}
+			className='inline-block w-[1ch] cursor-pointer select-none text-center transition-colors duration-150 hover:text-neutral-600 focus-visible:text-neutral-600 focus-visible:outline-none'
+		>
+			{displayChar}
+		</span>
+	);
+}
+
+export function ScrambleHeading({ text, className = '' }) {
+	return (
+		<h1 className={`font-mono uppercase tracking-[0.08em] ${className}`} aria-label={text}>
+			{text.split('').map((char, index) => (
+				<ScrambleChar key={`${char}-${index}`} char={char} />
+			))}
+		</h1>
+	);
 }
 
 export function TypewriterLines({ line1, line2 }) {
