@@ -90,7 +90,7 @@ export const PAGES_SEO = {
 	about: {
 		path: '/about',
 		ogType: 'profile',
-		ogImage: '/about-photo.jpg',
+		ogImage: '/og-cover.jpg',
 		schemaType: 'about',
 		uz: {
 			title: 'Men haqimda — Yusuf Khamdamov | Full-Stack Developer',
@@ -150,7 +150,7 @@ export const PAGES_SEO = {
 export const PROJECTS_SEO = {
 	'humo-arena-3d': {
 		path: '/work/humo-arena-3d',
-		ogImage: '/projects/humo-arena-3d/1.jpg',
+		ogImage: '/og/humo-arena-3d.jpg',
 		uz: {
 			title: 'Humo Arena 3D — Interaktiv 3D chipta tizimi | Yusuf Khamdamov',
 			description:
@@ -169,7 +169,7 @@ export const PROJECTS_SEO = {
 
 	'online-shaxmat': {
 		path: '/work/online-shaxmat',
-		ogImage: '/projects/online-shaxmat/1.jpg',
+		ogImage: '/og/online-shaxmat.jpg',
 		uz: {
 			title: 'Online Shaxmat — Real vaqtli multiplayer o‘yin | Yusuf Khamdamov',
 			description:
@@ -188,7 +188,7 @@ export const PROJECTS_SEO = {
 
 	quiz: {
 		path: '/work/quiz',
-		ogImage: '/projects/quiz/1.jpg',
+		ogImage: '/og/quiz.jpg',
 		uz: {
 			title: 'Quiz — Interaktiv test va viktorina ilovasi | Yusuf Khamdamov',
 			description:
@@ -207,7 +207,7 @@ export const PROJECTS_SEO = {
 
 	'master-klass': {
 		path: '/work/master-klass',
-		ogImage: '/projects/master-klass/1.jpg',
+		ogImage: '/og/master-klass.jpg',
 		uz: {
 			title: 'Master-klass — Grafik dizayn lending sahifasi | Yusuf Khamdamov',
 			description:
@@ -226,7 +226,7 @@ export const PROJECTS_SEO = {
 
 	'ismoil-me': {
 		path: '/work/ismoil-me',
-		ogImage: '/projects/ismoil-me/1.jpg',
+		ogImage: '/og/ismoil-me.jpg',
 		uz: {
 			title: 'Ismoil-me — Grafik dizayner portfoliosi | Yusuf Khamdamov',
 			description:
@@ -245,7 +245,7 @@ export const PROJECTS_SEO = {
 
 	shibuya: {
 		path: '/work/shibuya',
-		ogImage: '/projects/shibuya/1.jpg',
+		ogImage: '/og/shibuya.jpg',
 		uz: {
 			title: 'Shibuya Station — Piksel-art veb-sayti | Yusuf Khamdamov',
 			description:
