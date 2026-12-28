@@ -3,12 +3,13 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { PROJECTS } from '../data/projects';
+import { ScrambleHeading } from '../components/ScrambleHeading';
 import Seo from '../components/Seo';
 import { getPageSeo } from '../data/seo';
 import { ProjectFrameFallback } from '../components/ProjectFrameFallback';
 
 const EASE = [0.22, 1, 0.36, 1];
-const SLIDE_INTERVAL_MS = 220;
+const SLIDE_INTERVAL_MS = 480;
 
 function usePrefersReducedMotion() {
 	const [reduced, setReduced] = useState(false);
@@ -29,6 +30,12 @@ export default function WorkPage() {
 	const { i18n, t } = useTranslation();
 	const lang = i18n.resolvedLanguage || i18n.language || 'uz';
 	const reducedMotion = usePrefersReducedMotion();
+	const [underlineDrawn, setUnderlineDrawn] = useState(false);
+
+	useEffect(() => {
+		const timer = setTimeout(() => setUnderlineDrawn(true), 500);
+		return () => clearTimeout(timer);
+	}, []);
 
 	return (
 		<main className='wk-page'>
@@ -56,17 +63,18 @@ export default function WorkPage() {
 					transition={{ duration: 0.38, ease: EASE }}
 				>
 					<div className='wk-heading-wrap'>
-						<h1 className='wk-heading'>{t('work.heading')}</h1>
+						<ScrambleHeading text={t('work.heading')} className='wk-heading' />
 						<svg
 							viewBox='0 0 420 22'
 							preserveAspectRatio='none'
-							className='wk-underline'
+							className={`wk-underline${underlineDrawn ? ' wk-underline--drawn' : ''}`}
 							aria-hidden='true'
 						>
 							<g filter='url(#wk-rough)'>
 								<path
 									d='M3 11 C110 14, 240 8, 417 11'
 									fill='none'
+									pathLength='1'
 									stroke='#111111'
 									strokeWidth='6'
 									strokeLinecap='round'
@@ -74,6 +82,7 @@ export default function WorkPage() {
 								<path
 									d='M8 15 C140 12, 280 16, 410 14'
 									fill='none'
+									pathLength='1'
 									stroke='#111111'
 									strokeWidth='2.4'
 									strokeLinecap='round'
@@ -313,6 +322,23 @@ const css = `
   height: 18px;
   margin: 2px 0 0 -4px;
   overflow: visible;
+}
+
+.wk-underline path {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.01;
+  opacity: 0;
+  transition: stroke-dashoffset 0.45s ease, opacity 0.1s ease;
+}
+
+.wk-underline--drawn path {
+  stroke-dashoffset: 0;
+  opacity: 0.92;
+}
+
+.wk-underline--drawn path + path {
+  opacity: 0.55;
+  transition-delay: 0.25s;
 }
 
 .wk-header-meta {

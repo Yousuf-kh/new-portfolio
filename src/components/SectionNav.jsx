@@ -364,69 +364,83 @@ const css = `
 .sn-tab--inactive:hover .sn-tab__label {
   opacity: 0.72;
 }
-
 @media (max-width: 639px) {
   .sn-nav {
     padding-top: 12px;
   }
   .sn-inner {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 10px;
-    padding: 0 16px;
+    padding: 0;
   }
   .sn-topline {
     display: flex;
     width: 100%;
+    box-sizing: border-box;
     align-items: center;
     justify-content: space-between;
+    padding: 0 16px;
   }
   .sn-pill {
     margin-bottom: 0;
   }
   .sn-track {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 10px 1px;
+    margin-bottom: -1px;
     overflow-x: auto;
-    padding: 0 24px 0 16px;
+    scrollbar-width: none;
+  }
+  .sn-track::-webkit-scrollbar {
+    display: none;
+  }
+  .sn-tab {
+    flex: 1 1 auto;
   }
   .sn-tab--active {
-    height: 46px;
-    padding: 0 22px;
-    margin: 0 6px;
+    flex: 1.35 1 auto;
+    height: 44px;
+    padding: 0 10px;
+    margin: 0 2px;
+  }
+  .sn-tab--active:first-child {
+    margin-left: 0;
+  }
+  .sn-tab--active:last-child {
+    margin-right: 0;
   }
   .sn-tab--inactive {
     height: 36px;
-    padding: 0 12px 0 22px;
+    padding: 0 6px 0 12px;
   }
   .sn-tab--inactive:first-child {
-    padding-left: 14px;
+    padding-left: 10px;
+  }
+  .sn-tab__bg {
+    border-radius: 12px 0 0 0;
+  }
+  .sn-tab--active .sn-tab__bg {
+    border-radius: 16px 16px 0 0;
   }
   .sn-ear {
-    width: 14px;
-    height: 14px;
+    width: 10px;
+    height: 10px;
   }
   .sn-shoulder {
-    width: 18px;
+    width: 12px;
   }
-  .sn-tab__num,
+  .sn-tab__num {
+    display: none;
+  }
   .sn-tab__title {
-    font-size: 11px;
+    font-size: clamp(9.5px, 2.7vw, 11px);
+    letter-spacing: 0.01em;
   }
   .sn-tab--active .sn-tab__title {
-    font-size: 22px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sn-pill,
-  .sn-tab,
-  .sn-tab__bg,
-  .sn-ear,
-  .sn-ear path,
-  .sn-shoulder,
-  .sn-shoulder path,
-  .sn-tab__num,
-  .sn-tab__title {
-    transition: none;
+    font-size: clamp(12px, 3.4vw, 15px);
+    letter-spacing: 0.02em;
   }
 }
 `;

@@ -302,7 +302,7 @@ body { margin: 0 !important; display: block !important; }
 
 @media (max-width: 640px) {
   .yk-folders { padding: 50px 0 0; }
-  .yk-folder-slot { height: 112px; }
+  .yk-folder-slot { height: 132px; }
 
   .yk-folder__tab { min-width: 0; height: 38px; padding: 6px 14px 2px; border-radius: 16px 16px 0 0; }
   .yk-folder__label { gap: 8px; }

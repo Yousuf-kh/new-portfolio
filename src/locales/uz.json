@@ -59,6 +59,95 @@
   },
   "contact": {
     "heading": "SUHBATLASHAMIZ",
+    "connectTitle": "BOG‘LANISH",
+    "stamp": "TOSHKENTDA YARATILGAN",
+    "stampVersion": "VERSIYA . 02",
+    "verticalMeta": "2027 . VERSIYA . 02",
+    "receiptPrintTitle": "Chekni boshqa rangda chiqarish",
+    "receiptPrintLabel": "Chek dizaynini almashtirish",
+    "receiptThanksLine1": "Rahmat!",
+    "receiptThanksLine2": "Yana tashrif buyuring",
+    "referenceNo": "Chek raqami:",
+    "statusLabel": "HOLAT",
+    "stackLabel": "STEKK // UZ",
+    "city": "TOSHKENT",
+    "intro": "Loyihangiz, g‘oyangiz yoki qandaydir yechim qanday yaratilgani haqida savolingiz bormi? Menga yozing — har bir xabarni o‘qib, javob beraman.",
+    "availability": "2027-yilda yangi loyihalar uchun ochiqman: full-stack veb-ilovalar, interaktiv interfeyslar va mentorlik. Toshkentda yashayman, istalgan joydagi jamoalar bilan ishlayman.",
+    "copyEmail": "Elektron pochta manzilini nusxalash",
+    "copy": "NUSXALASH",
+    "copied": "NUSXALANDI",
+    "receipts": {
+      "blue": {
+        "dept": "DASTURLASH BO‘LIMI / 02-QAVAT",
+        "heading": "HAMMASINI TARTIBLASH",
+        "rows": [
+          { "label": "KOMPONENTLAR AJRATILDI", "qty": "112" },
+          { "label": "HOLATLAR QAYTA TUZILDI", "qty": "09" },
+          { "label": "CONSOLE.LOG O‘CHIRILDI", "qty": "27" },
+          { "label": "TUNGI COMMITLAR", "qty": "87" },
+          { "label": "XATOLAR TUZATILDI", "qty": "99" }
+        ],
+        "status": "JOYLANDI",
+        "note": "DIV BIRINCHI URINISHDA MARKAZGA TUSHDI.",
+        "badgeTitle": "Kod va\nMahorat"
+      },
+      "pink": {
+        "dept": "UI LABORATORIYA / 03-QAVAT",
+        "heading": "PIKSEL UCHUN SOLIQ",
+        "rows": [
+          { "label": "PIKSELLAR SOZLANDI", "qty": "64" },
+          { "label": "ANIMATSIYALAR TEKISLANDI", "qty": "19" },
+          { "label": "TUNGI REJIM SINOVI", "qty": "14" },
+          { "label": "QAHVA TANAFFUSI", "qty": "08" },
+          { "label": "RAD ETILGAN SHABLONLAR", "qty": "12" }
+        ],
+        "status": "KO‘P O‘YLANDIK",
+        "note": "SOYA 1 PX GA SILJIGAN EDI.",
+        "badgeTitle": "Shrift va\nHarakat"
+      },
+      "yellow": {
+        "dept": "ANIMATSIYA BO‘LIMI / 01-QAVAT",
+        "heading": "RAVON HARAKAT",
+        "rows": [
+          { "label": "KADR TEKSHIRUVI", "qty": "120" },
+          { "label": "SPRING SOZLAMALARI", "qty": "16" },
+          { "label": "MAKET SILJISHI TUZATILDI", "qty": "05" },
+          { "label": "MOBIL EKRANLAR", "qty": "07" },
+          { "label": "HOVER HOLATLARI", "qty": "34" }
+        ],
+        "status": "60 FPS SILLIQ",
+        "note": "CUBIC-BEZIER(0.22, 1, 0.36, 1).",
+        "badgeTitle": "Yarat va\nJo‘nat"
+      },
+      "white": {
+        "dept": "ARXIV / 01-ISH",
+        "heading": "ISH PAPKASI #01",
+        "rows": [
+          { "label": "API MANZILLARI", "qty": "42" },
+          { "label": "MA’LUMOTLAR TUZILDI", "qty": "11" },
+          { "label": "SHOGIRDLAR", "qty": "300" },
+          { "label": "VERCEL JOYLASH", "qty": "58" },
+          { "label": "OCHIQ OYNALAR", "qty": "23" }
+        ],
+        "status": "JO‘NATISHGA TAYYOR",
+        "note": "MACBOOK’DA HAM ISHLAYDI.",
+        "badgeTitle": "Veb va\nMantiq"
+      },
+      "peach": {
+        "dept": "STUDIYA / TOSHKENT",
+        "heading": "YARAT VA DAVOM ET",
+        "rows": [
+          { "label": "BRIFLAR O‘QILDI", "qty": "48" },
+          { "label": "IMKONIYATLAR YARATILDI", "qty": "96" },
+          { "label": "TEZLIK TEKSHIRILDI", "qty": "22" },
+          { "label": "QAYTA URINISHLAR", "qty": "01" },
+          { "label": "JAVOBLAR YUBORILDI", "qty": "100%" }
+        ],
+        "status": "2027 UCHUN OCHIQ",
+        "note": "KELING, HAQIQIY NARSA YARATAMIZ.",
+        "badgeTitle": "Full va\nStack"
+      }
+    },
     "location": "TOSHKENT / MASOFADAN",
     "github": "GITHUB — YOUSUF-KH ↗",
     "namePlaceholder": "ISMINGIZ",
