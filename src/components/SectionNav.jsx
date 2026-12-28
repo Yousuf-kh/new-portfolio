@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { SECTIONS } from '../data/sections';
+import LanguageSwitcher from './LanguageSwitcher';
 
 const FLIGHT_TRANSITION = {
 	layout: {
@@ -15,6 +17,7 @@ const isSectionActive = (sectionPath, currentPath) =>
 
 export default function SectionNav({ name = 'YUSUF KHAMDAMOV' }) {
 	const { pathname } = useLocation();
+	const { t } = useTranslation();
 	const active = SECTIONS.find(s => isSectionActive(s.path, pathname)) || SECTIONS[0];
 
 	// layoutId faqat Hero'dan kirish uchishida yashaydi, keyin oddiy CSS <span> ga almashadi
@@ -34,9 +37,12 @@ export default function SectionNav({ name = 'YUSUF KHAMDAMOV' }) {
 			<style>{css}</style>
 
 			<div className='sn-inner'>
-				<Link to='/' className='sn-pill' style={{ backgroundColor: active.color }}>
-					{name}
-				</Link>
+				<div className='sn-topline'>
+					<Link to='/' className='sn-pill' style={{ backgroundColor: active.color }}>
+						{name}
+					</Link>
+					<LanguageSwitcher className='ml-auto md:mb-[10px]' />
+				</div>
 
 				<div className='sn-track'>
 					{SECTIONS.map((s, i) => {
@@ -46,7 +52,7 @@ export default function SectionNav({ name = 'YUSUF KHAMDAMOV' }) {
 								<span className='sn-tab__num' aria-hidden={isActive}>
 									<span className='sn-tab__num-inner'>{s.num}</span>
 								</span>
-								<span className='sn-tab__title'>{s.title}</span>
+								<span className='sn-tab__title'>{t(`sections.${s.id}.title`)}</span>
 							</>
 						);
 
@@ -139,6 +145,10 @@ const css = `
   display: flex;
   align-items: flex-end;
   gap: 24px;
+}
+
+.sn-topline {
+  display: contents;
 }
 
 @media (min-width: 768px) {
@@ -364,6 +374,12 @@ const css = `
     align-items: flex-start;
     gap: 10px;
     padding: 0 16px;
+  }
+  .sn-topline {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
   }
   .sn-pill {
     margin-bottom: 0;

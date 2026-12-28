@@ -1,11 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { ScrambleHeading } from '../components/ScrambleHeading';
+import Seo from '../components/Seo';
+import { getPageSeo } from '../data/seo';
 
 const EASE = [0.22, 1, 0.36, 1];
 
-export default function AboutPage({ photoSrc = '/about-photo.jpg', resumeUrl = '/resume.pdf' }) {
+export default function AboutPage({ photoSrc = '/me.jpeg', resumeUrl = '/resume.pdf' }) {
+	const { i18n, t } = useTranslation();
+	const lang = i18n.resolvedLanguage || i18n.language || 'uz';
 	const [imgFailed, setImgFailed] = useState(false);
 	const [underlineDrawn, setUnderlineDrawn] = useState(false);
 
@@ -16,6 +21,7 @@ export default function AboutPage({ photoSrc = '/about-photo.jpg', resumeUrl = '
 
 	return (
 		<main className='ab-page'>
+			<Seo {...getPageSeo('about', lang)} />
 			<style>{css}</style>
 
 			{/* Qo'lda chizilgan effekt uchun yashirin SVG filtr */}
@@ -56,14 +62,14 @@ export default function AboutPage({ photoSrc = '/about-photo.jpg', resumeUrl = '
 								{!imgFailed ? (
 									<img
 										src={photoSrc}
-										alt='Yusuf Khamdamov'
+										alt={t('about.photoAlt')}
 										className='ab-photo'
 										onError={() => setImgFailed(true)}
 									/>
 								) : (
 									<div
 										className='ab-photo ab-photo--fallback'
-										aria-label='Yusuf Khamdamov portrait'
+										aria-label={t('about.photoAlt')}
 									>
 										<span>YK</span>
 									</div>
@@ -238,7 +244,7 @@ export default function AboutPage({ photoSrc = '/about-photo.jpg', resumeUrl = '
 					transition={{ duration: 0.45, delay: 0.08, ease: EASE }}
 				>
 					<div className='ab-heading-wrap'>
-						<ScrambleHeading text='ABOUT ME' className='ab-heading' />
+						<ScrambleHeading text={t('about.heading')} className='ab-heading' />
 						<svg
 							viewBox='0 0 360 22'
 							preserveAspectRatio='none'
@@ -268,13 +274,13 @@ export default function AboutPage({ photoSrc = '/about-photo.jpg', resumeUrl = '
 					</div>
 
 					<p className='ab-bio'>
-						I&apos;m Yusuf Khamdamov, a Full-Stack Developer and Mentor with 5+ years of experience
-						building <span className='ab-mark'>web applications</span>, interactive interfaces, and
-						scalable backend systems. My work sits at the intersection of clean code, UI craft, and
-						engineering, bringing <span className='ab-mark'>ideas to life</span> through thoughtful
-						architecture,{' '}
+						{t('about.bioLead')}
+						<span className='ab-mark'>{t('about.bioWeb')}</span>
+						{t('about.bioMiddle')}
+						<span className='ab-mark'>{t('about.bioIdeas')}</span>
+						{t('about.bioAfterIdeas')}
 						<span className='ab-box'>
-							crisp interactions
+							{t('about.bioInteractions')}
 							<svg
 								viewBox='0 0 210 38'
 								preserveAspectRatio='none'
@@ -299,13 +305,13 @@ export default function AboutPage({ photoSrc = '/about-photo.jpg', resumeUrl = '
 								/>
 							</svg>
 						</span>
-						, and a touch of experimentation.
+						{t('about.bioTail')}
 					</p>
 
 					{/* O'ng tarafdagi kichik qo'lyozma skech */}
 					<div className='ab-doodle-row' aria-hidden='true'>
 						<div className='ab-doodle-text'>
-							<span>~ explore .</span>
+							<span>{t('about.explore')}</span>
 							<svg viewBox='0 0 110 18' className='ab-doodle-swoosh'>
 								<path
 									d='M4 13 Q42 5 104 11'
@@ -331,22 +337,22 @@ export default function AboutPage({ photoSrc = '/about-photo.jpg', resumeUrl = '
 					{/* Asosiy havolalar */}
 					<div className='ab-links'>
 						<Link to='/contact' className='ab-link'>
-							<span>Get in Touch</span>
+							<span>{t('about.getInTouch')}</span>
 							<ArrowUpRight />
 						</Link>
 						<Link to='/work' className='ab-link'>
-							<span>View Work</span>
+							<span>{t('about.viewWork')}</span>
 							<ArrowUpRight />
 						</Link>
 						<a href={resumeUrl} target='_blank' rel='noopener noreferrer' className='ab-link'>
-							<span>Resume</span>
+							<span>{t('about.resume')}</span>
 							<ArrowUpRight />
 						</a>
 					</div>
 
 					{/* Pastki qiya lavanda oval stiker */}
 					<div className='ab-badge-row'>
-						<div className='ab-lavender-pill' title='Code • Coffee • Ship'>
+						<div className='ab-lavender-pill' title={t('about.badgeTitle')}>
 							{/* Doira ichidagi T */}
 							<span className='ab-pill-icon ab-pill-icon--circle' aria-hidden='true'>
 								T
@@ -494,7 +500,7 @@ const css = `
   color: rgba(17, 17, 17, 0.88);
   transform: rotate(-11deg);
   white-space: nowrap;
-  z-index: 1;
+  z-index: 8;
   user-select: none;
 }
 
@@ -532,7 +538,7 @@ const css = `
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center;
   display: block;
   filter: grayscale(100%) contrast(1.18) brightness(0.95);
 }

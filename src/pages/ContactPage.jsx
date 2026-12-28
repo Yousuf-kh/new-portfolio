@@ -1,8 +1,13 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import PageShell from '../components/PageShell';
 import { ScrambleHeading } from '../components/ScrambleHeading';
+import Seo from '../components/Seo';
+import { getPageSeo } from '../data/seo';
 
 export default function ContactPage() {
+	const { i18n, t } = useTranslation();
+	const lang = i18n.resolvedLanguage || i18n.language || 'uz';
 	const [sent, setSent] = useState(false);
 
 	const handleSubmit = e => {
@@ -12,10 +17,11 @@ export default function ContactPage() {
 
 	return (
 		<PageShell>
+			<Seo {...getPageSeo('contact', lang)} />
 			<div className='mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end'>
-				<ScrambleHeading text="LET'S TALK" className='text-4xl font-medium md:text-6xl' />
+				<ScrambleHeading text={t('contact.heading')} className='text-4xl font-medium md:text-6xl' />
 				<div className='font-mono text-xs uppercase tracking-[0.14em] text-[#111111]/75'>
-					TASHKENT / REMOTE
+					{t('contact.location')}
 				</div>
 			</div>
 
@@ -27,7 +33,7 @@ export default function ContactPage() {
 						rel='noreferrer'
 						className='block border border-[#111111] bg-[#F9CDDC]/55 px-4 py-3 transition-transform hover:-translate-y-0.5'
 					>
-						GITHUB — YOUSUF-KH ↗
+						{t('contact.github')}
 					</a>
 				</div>
 
@@ -35,20 +41,22 @@ export default function ContactPage() {
 					<input
 						type='text'
 						required
-						placeholder='ISMINGIZ'
+						placeholder={t('contact.namePlaceholder')}
+						aria-label={t('contact.namePlaceholder')}
 						className='w-full border border-[#111111] bg-white px-4 py-3 font-mono text-xs uppercase tracking-[0.1em] focus:outline-none'
 					/>
 					<textarea
 						rows={4}
 						required
-						placeholder='XABAR...'
+						placeholder={t('contact.messagePlaceholder')}
+						aria-label={t('contact.messagePlaceholder')}
 						className='w-full border border-[#111111] bg-white px-4 py-3 font-mono text-xs uppercase tracking-[0.1em] focus:outline-none'
 					/>
 					<button
 						type='submit'
 						className='border border-[#111111] bg-[#111111] px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] text-white transition-transform hover:-translate-y-0.5'
 					>
-						{sent ? 'YUBORILDI ✓' : 'YUBORISH'}
+						{sent ? t('contact.sent') : t('contact.send')}
 					</button>
 				</form>
 			</div>

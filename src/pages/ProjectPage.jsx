@@ -1,13 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { PROJECTS } from '../data/projects';
 import { ProjectFrameFallback } from '../components/ProjectFrameFallback';
+import Seo from '../components/Seo';
+import { getProjectSeo } from '../data/seo';
 
 const EASE = [0.22, 1, 0.36, 1];
 
 export default function ProjectPage() {
 	const { id } = useParams();
+	const { i18n, t } = useTranslation();
+	const lang = i18n.resolvedLanguage || i18n.language || 'uz';
 	const currentIndex = PROJECTS.findIndex(p => p.id === id);
 	const project = currentIndex !== -1 ? PROJECTS[currentIndex] : null;
 
@@ -50,16 +55,15 @@ export default function ProjectPage() {
 	if (!project) {
 		return (
 			<main className='pj-page'>
+				<Seo {...getProjectSeo(project, lang)} />
 				<style>{css}</style>
 				<div className='pj-container pj-not-found'>
 					<div className='pj-not-found__card'>
 						<span className='pj-not-found__code'>404</span>
-						<h1 className='pj-not-found__title'>PROJECT NOT FOUND</h1>
-						<p className='pj-not-found__text'>
-							Bunday loyiha topilmadi yoki havola noto‘g‘ri kiritilgan.
-						</p>
+						<h1 className='pj-not-found__title'>{t('project.notFoundTitle')}</h1>
+						<p className='pj-not-found__text'>{t('project.notFoundText')}</p>
 						<Link to='/work' className='pj-btn pj-btn--primary'>
-							← Back to Work
+							{t('project.backToWork')}
 						</Link>
 					</div>
 				</div>
@@ -69,11 +73,27 @@ export default function ProjectPage() {
 
 	const prevProject = PROJECTS[(currentIndex - 1 + PROJECTS.length) % PROJECTS.length];
 	const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length];
+	const projectTitle = t(`projects.${project.id}.title`, { defaultValue: project.title });
+	const projectCategory = t(`projects.${project.id}.category`, { defaultValue: project.category });
+	const projectRole = t(`projects.${project.id}.role`, { defaultValue: project.role });
+	const projectStatus = t(`projects.${project.id}.status`, { defaultValue: project.status });
+	const projectSummary = t(`projects.${project.id}.summary`, { defaultValue: project.summary });
+	const projectOverview = t(`projects.${project.id}.overview`, {
+		defaultValue: project.overview || project.summary,
+	});
+	const projectHighlights = t(`projects.${project.id}.highlights`, {
+		returnObjects: true,
+		defaultValue: project.highlights || [],
+	});
+	const projectCaptions = t(`projects.${project.id}.captions`, {
+		returnObjects: true,
+		defaultValue: project.captions || [],
+	});
 
 	const hasUrl = Boolean(project.url && project.url.trim());
 	const hasRepo = Boolean(project.repoUrl && project.repoUrl.trim());
-	const hasHighlights = Boolean(project.highlights && project.highlights.length);
-	const activeCaption = project.captions?.[activeIdx] || '';
+	const hasHighlights = Boolean(projectHighlights.length);
+	const activeCaption = projectCaptions[activeIdx] || '';
 
 	const markFailed = key => {
 		setFailedKeys(prev => (prev[key] ? prev : { ...prev, [key]: true }));
@@ -87,7 +107,7 @@ export default function ProjectPage() {
 		if (showFallback) {
 			return (
 				<ProjectFrameFallback
-					title={project.title}
+					title={projectTitle}
 					accent={project.accent}
 					frameIndex={idx}
 					totalFrames={totalFrames}
@@ -98,7 +118,7 @@ export default function ProjectPage() {
 		return (
 			<img
 				src={src}
-				alt={`${project.title} — ${activeCaption || idx + 1}`}
+				alt={`${projectTitle} — ${activeCaption || idx + 1}`}
 				className={inLightbox ? 'pj-lightbox__img' : 'pj-stage__img'}
 				onError={() => markFailed(key)}
 			/>
@@ -106,18 +126,19 @@ export default function ProjectPage() {
 	};
 
 	const metaItems = [
-		project.role && { label: 'ROLE', value: project.role },
-		project.year && { label: 'YEAR', value: project.year },
-		project.status && { label: 'STATUS', value: project.status },
-		{ label: 'CATEGORY', value: project.category },
+		projectRole && { label: t('project.role'), value: projectRole },
+		project.year && { label: t('project.year'), value: project.year },
+		projectStatus && { label: t('project.status'), value: projectStatus },
+		{ label: t('project.category'), value: projectCategory },
 		{
-			label: 'FRAMES',
-			value: `${String(totalFrames).padStart(2, '0')} VIEWS`,
+			label: t('project.frames'),
+			value: t('project.views', { count: String(totalFrames).padStart(2, '0') }),
 		},
 	].filter(Boolean);
 
 	return (
 		<main className='pj-page' style={{ '--pj-accent': project.accent }}>
+			<Seo {...getProjectSeo(project, lang)} />
 			<style>{css}</style>
 
 			<svg width='0' height='0' style={{ position: 'absolute' }} aria-hidden='true'>
@@ -137,7 +158,7 @@ export default function ProjectPage() {
 				{/* Yuqori breadcrumb qatori */}
 				<div className='pj-topbar'>
 					<Link to='/work' className='pj-back'>
-						← Back to Work
+						{t('project.backToWork')}
 					</Link>
 					<span className='pj-index-pill'>
 						{project.num} / {String(PROJECTS.length).padStart(2, '0')}
@@ -152,13 +173,13 @@ export default function ProjectPage() {
 					transition={{ duration: 0.38, ease: EASE }}
 				>
 					<span className='pj-hero__tab' aria-hidden='true'>
-						{project.num} // {project.category}
+						{project.num} // {projectCategory}
 					</span>
 
 					<div className='pj-hero__top'>
 						<div className='pj-hero__heading-col'>
 							<div className='pj-heading-wrap'>
-								<h1 className='pj-title'>{project.title}</h1>
+								<h1 className='pj-title'>{projectTitle}</h1>
 								<svg
 									viewBox='0 0 420 22'
 									preserveAspectRatio='none'
@@ -185,7 +206,7 @@ export default function ProjectPage() {
 								</svg>
 							</div>
 
-							<p className='pj-summary'>{project.summary}</p>
+							<p className='pj-summary'>{projectSummary}</p>
 						</div>
 
 						<div className='pj-actions'>
@@ -196,10 +217,10 @@ export default function ProjectPage() {
 									rel='noopener noreferrer'
 									className='pj-btn pj-btn--primary'
 								>
-									Live Site ↗
+									{t('project.liveSite')}
 								</a>
 							) : (
-								<span className='pj-btn pj-btn--muted'>Live Link Soon</span>
+								<span className='pj-btn pj-btn--muted'>{t('project.liveLinkSoon')}</span>
 							)}
 
 							{hasRepo && (
@@ -209,7 +230,7 @@ export default function ProjectPage() {
 									rel='noopener noreferrer'
 									className='pj-btn'
 								>
-									Source Code ↗
+									{t('project.sourceCode')}
 								</a>
 							)}
 						</div>
@@ -229,7 +250,7 @@ export default function ProjectPage() {
 				{/* Asosiy galereya */}
 				<motion.section
 					className='pj-gallery'
-					aria-label='Project gallery'
+					aria-label={t('project.gallery')}
 					initial={{ opacity: 0, y: 20 }}
 					animate={{ opacity: 1, y: 0 }}
 					transition={{ duration: 0.42, delay: 0.06, ease: EASE }}
@@ -245,7 +266,7 @@ export default function ProjectPage() {
 								setLightboxOpen(true);
 							}
 						}}
-						aria-label='Rasmni kattalashtirib ko‘rish'
+						aria-label={t('project.imageZoom')}
 					>
 						{renderSlide(activeIdx)}
 
@@ -253,7 +274,7 @@ export default function ProjectPage() {
 							{String(activeIdx + 1).padStart(2, '0')}/{String(totalFrames).padStart(2, '0')}
 						</span>
 
-						<span className='pj-zoom-pill'>EXPAND ⤢</span>
+						<span className='pj-zoom-pill'>{t('project.expand')}</span>
 
 						{totalFrames > 1 && (
 							<>
@@ -264,7 +285,7 @@ export default function ProjectPage() {
 										e.stopPropagation();
 										setActiveIdx(prev => (prev - 1 + totalFrames) % totalFrames);
 									}}
-									aria-label='Oldingi rasm'
+									aria-label={t('project.previousImage')}
 								>
 									←
 								</button>
@@ -275,7 +296,7 @@ export default function ProjectPage() {
 										e.stopPropagation();
 										setActiveIdx(prev => (prev + 1) % totalFrames);
 									}}
-									aria-label='Keyingi rasm'
+									aria-label={t('project.nextImage')}
 								>
 									→
 								</button>
@@ -297,7 +318,7 @@ export default function ProjectPage() {
 									type='button'
 									onClick={() => setActiveIdx(idx)}
 									className={`pj-thumb ${idx === activeIdx ? 'pj-thumb--active' : ''}`}
-									aria-label={`${idx + 1}-kadrni ko‘rish`}
+									aria-label={t('project.viewFrame', { count: idx + 1 })}
 									aria-current={idx === activeIdx}
 								>
 									{renderSlide(idx)}
@@ -316,12 +337,12 @@ export default function ProjectPage() {
 					transition={{ duration: 0.42, delay: 0.12, ease: EASE }}
 				>
 					<div className='pj-panel'>
-						<span className='pj-panel__label'>OVERVIEW</span>
-						<p className='pj-overview'>{project.overview || project.summary}</p>
+						<span className='pj-panel__label'>{t('project.overview')}</span>
+						<p className='pj-overview'>{projectOverview}</p>
 
 						{project.stack?.length > 0 && (
 							<div className='pj-stack-block'>
-								<span className='pj-panel__sublabel'>TECH STACK</span>
+								<span className='pj-panel__sublabel'>{t('project.techStack')}</span>
 								<div className='pj-stack'>
 									{project.stack.map(tech => (
 										<span key={tech} className='pj-stack__item'>
@@ -335,9 +356,9 @@ export default function ProjectPage() {
 
 					{hasHighlights && (
 						<div className='pj-panel pj-panel--accent'>
-							<span className='pj-panel__label'>KEY HIGHLIGHTS</span>
+							<span className='pj-panel__label'>{t('project.highlights')}</span>
 							<ul className='pj-list'>
-								{project.highlights.map((item, idx) => (
+								{projectHighlights.map((item, idx) => (
 									<li key={idx} className='pj-list__item'>
 										<span className='pj-list__idx'>{String(idx + 1).padStart(2, '0')}</span>
 										<span>{item}</span>
@@ -349,15 +370,17 @@ export default function ProjectPage() {
 				</motion.section>
 
 				{/* Oldingi / Keyingi loyiha */}
-				<nav className='pj-pager' aria-label='Other projects'>
+				<nav className='pj-pager' aria-label={t('project.otherProjects')}>
 					<Link
 						to={`/work/${prevProject.id}`}
 						className='pj-pager__card'
 						style={{ '--pg-c': prevProject.accent }}
 					>
 						<span className='pj-pager__tab'>{prevProject.num}</span>
-						<span className='pj-pager__dir'>← PREV PROJECT</span>
-						<span className='pj-pager__title'>{prevProject.title}</span>
+						<span className='pj-pager__dir'>{t('project.previousProject')}</span>
+						<span className='pj-pager__title'>
+							{t(`projects.${prevProject.id}.title`, { defaultValue: prevProject.title })}
+						</span>
 					</Link>
 
 					<Link
@@ -366,8 +389,10 @@ export default function ProjectPage() {
 						style={{ '--pg-c': nextProject.accent }}
 					>
 						<span className='pj-pager__tab'>{nextProject.num}</span>
-						<span className='pj-pager__dir'>NEXT PROJECT →</span>
-						<span className='pj-pager__title'>{nextProject.title}</span>
+						<span className='pj-pager__dir'>{t('project.nextProject')}</span>
+						<span className='pj-pager__title'>
+							{t(`projects.${nextProject.id}.title`, { defaultValue: nextProject.title })}
+						</span>
 					</Link>
 				</nav>
 			</div>
@@ -378,20 +403,20 @@ export default function ProjectPage() {
 					className='pj-lightbox'
 					role='dialog'
 					aria-modal='true'
-					aria-label={`${project.title} galereya`}
+					aria-label={`${projectTitle} — ${t('project.gallery')}`}
 					onClick={() => setLightboxOpen(false)}
 				>
 					<div className='pj-lightbox__inner' onClick={e => e.stopPropagation()}>
 						<div className='pj-lightbox__bar'>
 							<span>
-								{project.title} — {String(activeIdx + 1).padStart(2, '0')}/
+								{projectTitle} — {String(activeIdx + 1).padStart(2, '0')}/
 								{String(totalFrames).padStart(2, '0')}
 							</span>
 							<button
 								type='button'
 								className='pj-lightbox__close'
 								onClick={() => setLightboxOpen(false)}
-								aria-label='Yopish'
+								aria-label={t('project.close')}
 							>
 								ESC ×
 							</button>
@@ -405,7 +430,7 @@ export default function ProjectPage() {
 										type='button'
 										className='pj-nav-arrow pj-nav-arrow--prev'
 										onClick={() => setActiveIdx(prev => (prev - 1 + totalFrames) % totalFrames)}
-										aria-label='Oldingi rasm'
+									aria-label={t('project.previousImage')}
 									>
 										←
 									</button>
@@ -413,7 +438,7 @@ export default function ProjectPage() {
 										type='button'
 										className='pj-nav-arrow pj-nav-arrow--next'
 										onClick={() => setActiveIdx(prev => (prev + 1) % totalFrames)}
-										aria-label='Keyingi rasm'
+									aria-label={t('project.nextImage')}
 									>
 										→
 									</button>

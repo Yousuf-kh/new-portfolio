@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "title": "Yusuf Khamdamov — Full-Stack dasturchi"
+  },
+  "language": {
+    "label": "Tilni tanlash",
+    "uz": "o‘zbek",
+    "ru": "rus",
+    "switchTo": "Tilni {{language}} tiliga o‘tkazish"
+  },
+  "header": {
+    "subtitleTop": "FULL-STACK DASTURCHI /",
+    "subtitleBottom": "MENTOR / ARXITEKTURA",
+    "mobileLines": ["FULL-STACK", "MENTOR", "ARXITEKTURA"],
+    "indexTop": "PORTFOLIO BO‘LIMLARI",
+    "indexBottom": "2027 . VERSIYA . 02"
+  },
+  "home": {
+    "sectionsLabel": "Portfolio bo‘limlari"
+  },
+  "sections": {
+    "work": { "title": "ISHLAR", "meta": "LOYIHA 01 // UI" },
+    "archive": { "title": "ARXIV", "meta": "2024 — 2026" },
+    "about": { "title": "MEN HAQIMDA", "meta": "FULL-STACK / MENTOR" },
+    "contact": { "title": "ALOQA", "meta": "TOSHKENT / MASOFADAN" }
+  },
+  "work": {
+    "heading": "TANLANGAN ISHLAR",
+    "projectCount": "{{count}} TA LOYIHA",
+    "hint": "Ko‘rish uchun ustiga boring • Batafsil uchun bosing →",
+    "viewCase": "BATAFSIL",
+    "live": "ONLAYN",
+    "ariaLabel": "Loyihalar"
+  },
+  "archive": {
+    "heading": "ARXIV",
+    "description": "Tajriba loyihalari, prototiplar va avvalgi ishlar to‘plami.",
+    "items": [
+      { "year": "2026", "title": "ONLAYN SHAXMAT", "stack": "REACT / SUPABASE / VERCEL" },
+      { "year": "2026", "title": "HUMO ARENA 3D", "stack": "NEXT.JS / R3F / EXPRESS" },
+      { "year": "2026", "title": "PORTFOLIO TIZIMI", "stack": "REACT / TAILWIND / MOTION" }
+    ]
+  },
+  "about": {
+    "heading": "MEN HAQIMDA",
+    "photoAlt": "Yusuf Khamdamov portreti",
+    "bioLead": "Men Yusuf Khamdamovman — 5 yildan ortiq tajribaga ega Full-Stack dasturchi va mentorman. ",
+    "bioWeb": "veb-ilovalar",
+    "bioMiddle": "ni, interaktiv interfeyslarni va kengayadigan backend tizimlarini yarataman. Toza kod, puxta UI va muhandislikni uyg‘unlashtirib, ",
+    "bioIdeas": "g‘oyalarni hayotga tatbiq etaman",
+    "bioAfterIdeas": " — puxta arxitektura, ",
+    "bioInteractions": "silliq interaksiyalar",
+    "bioTail": " va tajriba qilishga ochiqlik bilan.",
+    "explore": "~ ko‘rib chiqing .",
+    "getInTouch": "BOG‘LANISH",
+    "viewWork": "ISHLARNI KO‘RISH",
+    "resume": "REZYUME",
+    "badgeTitle": "Kod • Qahva • Natija"
+  },
+  "contact": {
+    "heading": "SUHBATLASHAMIZ",
+    "location": "TOSHKENT / MASOFADAN",
+    "github": "GITHUB — YOUSUF-KH ↗",
+    "namePlaceholder": "ISMINGIZ",
+    "messagePlaceholder": "XABARINGIZ...",
+    "send": "YUBORISH",
+    "sent": "YUBORILDI ✓"
+  },
+  "project": {
+    "notFoundTitle": "LOYIHA TOPILMADI",
+    "notFoundText": "Bunday loyiha topilmadi yoki havola noto‘g‘ri kiritilgan.",
+    "backToWork": "← ISHLARGA QAYTISH",
+    "liveSite": "SAYTNI KO‘RISH ↗",
+    "liveLinkSoon": "HAVOLA TEZ ORADA",
+    "sourceCode": "MANBA KODI ↗",
+    "role": "ROL",
+    "year": "YIL",
+    "status": "HOLAT",
+    "category": "TOIFA",
+    "frames": "KADRLAR",
+    "views": "{{count}} TA KO‘RINISH",
+    "gallery": "Loyiha galereyasi",
+    "expand": "KATTALASHTIRISH ⤢",
+    "imageZoom": "Rasmni kattalashtirib ko‘rish",
+    "previousImage": "Oldingi rasm",
+    "nextImage": "Keyingi rasm",
+    "viewFrame": "{{count}}-kadrni ko‘rish",
+    "overview": "LOYIHA HAQIDA",
+    "techStack": "TEXNOLOGIYALAR",
+    "highlights": "ASOSIY IMKONIYATLAR",
+    "otherProjects": "Boshqa loyihalar",
+    "previousProject": "← OLDINGI LOYIHA",
+    "nextProject": "KEYINGI LOYIHA →",
+    "close": "Yopish",
+    "frame": "KADR"
+  },
+  "projects": {
+    "humo-arena-3d": {
+      "title": "Humo Arena 3D",
+      "category": "3D veb-ilova",
+      "role": "Full-Stack va 3D dasturchi",
+      "status": "Jarayonda",
+      "summary": "Toshkentdagi Humo Arena uchun interaktiv 3D tadbir va chipta ko‘rish ilovasi — xokkey, konsert va MMA rejimlari hamda o‘rindiqdan ko‘rinish.",
+      "overview": "Humo Arena majmuasini 1 unit = 1 metr masshtabda brauzerda ko‘rsatish va chipta tanlash jarayonini qulay qilish uchun ishlab chiqilgan veb-ilova. Foydalanuvchi arenaning uch xil holatini almashtirishi, tom kesmasi orqali ichki qavatlarni ko‘rishi va tanlangan o‘rindiqdan sahnani tekshirishi mumkin.",
+      "highlights": [
+        "187 × 104 × 40 m arena modeli, 60 × 26 m muz maydoni va radiusli tom konstruksiyasi",
+        "InstancedMesh orqali taxminan 12 500 o‘rindiq va har bir joydan birinchi shaxs ko‘rinishi",
+        "Xokkey, konsert va MMA sahna rejimlari hamda GLB/Draco yuklagichi",
+        "Socket.io orqali jonli bandlik, 10 daqiqalik bron va demo Click/Payme to‘lovi bilan QR chipta"
+      ],
+      "captions": [
+        "Tashqi ko‘rinish va umumiy 3D sahna",
+        "Tom kesmasi va ichki tribuna qavatlari",
+        "O‘rindiqdan birinchi shaxs ko‘rinishi",
+        "Chipta tanlash va QR chipta oqimi"
+      ]
+    },
+    "online-shaxmat": {
+      "title": "Onlayn shaxmat",
+      "category": "Ko‘p o‘yinchili o‘yin",
+      "role": "Full-Stack dasturchi",
+      "status": "Joylashtirilgan",
+      "summary": "Brauzerda do‘stlar bilan real vaqt rejimida shaxmat o‘ynash uchun onlayn ilova.",
+      "overview": "Hech narsa o‘rnatmasdan, brauzerda ikki o‘yinchi o‘rtasida shaxmat o‘ynash uchun yaratilgan ilova. Supabase partiyalar va sinxronlashni boshqaradi, loyiha Vercel’da joylashtirilgan.",
+      "highlights": [
+        "Real vaqt rejimidagi ko‘p o‘yinchili partiyalar",
+        "Supabase orqali xona va partiya holatini boshqarish",
+        "Vercel’da joylashtirilgan, brauzerda ishlaydigan ilova"
+      ],
+      "captions": [
+        "Bosh sahifa va o‘yin xonasi",
+        "Faol partiya ko‘rinishi",
+        "Yurishlar va holat paneli",
+        "Mobil ko‘rinish"
+      ]
+    },
+    "quiz": {
+      "title": "Veb dasturlash viktorinasi",
+      "category": "Interaktiv ilova",
+      "role": "Frontend dasturchi",
+      "status": "Joylashtirilgan",
+      "summary": "HTML, CSS va JavaScript bo‘yicha bilimni sinaydigan interaktiv veb-viktorina.",
+      "overview": "Foydalanuvchi ismini kiritib, web dasturlash mavzusini tanlaydi va 19 ta test savoliga javob beradi. Yakunda to‘g‘ri javoblar soni ko‘rsatiladi va viktorinani qayta boshlash mumkin.",
+      "highlights": [
+        "Ism kiritish va HTML/CSS yoki JavaScript mavzusini tanlash",
+        "19 ta savolli, javob jarayonini ko‘rsatuvchi viktorina",
+        "Yakuniy natijada to‘g‘ri javoblar sonini ko‘rsatish va qayta boshlash"
+      ],
+      "captions": [
+        "Ism kiritish va viktorinani boshlash",
+        "HTML/CSS yoki JavaScript mavzusini tanlash",
+        "Savol, javob variantlari va jarayon ko‘rsatkichi",
+        "Yakuniy natija va qayta boshlash tugmasi"
+      ]
+    },
+    "master-klass": {
+      "title": "Master-klass",
+      "category": "Landing sahifa",
+      "role": "Frontend dasturchi",
+      "status": "Tugallangan",
+      "summary": "Ismoil Mahmudjonovning bepul grafik dizayn master-klassi uchun ro‘yxatdan o‘tish va ishlar karuselini taqdim etuvchi landing sahifa.",
+      "overview": "Bepul onlayn master-klassga tinglovchilarni jalb qilish uchun tayyorlangan qorong‘i dizayndagi landing sahifa. Asosiy bo‘limlar React komponentlariga ajratilib, turli ekranlarga mos qilib yig‘ilgan.",
+      "highlights": [
+        "Yuqori panel, sana-vaqt ma’lumoti, muallif taqdimoti va yutuqlar kartalari",
+        "Bonuslar va ro‘yxatdan o‘tishga yo‘naltiruvchi chaqiriq tugmalari",
+        "10 ta dizayn ishidan iborat animatsiyali karusel",
+        "Ijtimoiy tarmoq havolalari va aloqa ma’lumotlari joylashgan quyi qism"
+      ],
+      "captions": [
+        "Bosh ekran va asosiy chaqiriq",
+        "Master-klass dasturi va muallif haqida",
+        "Tayyor ishlar karuseli",
+        "Bonuslar va sahifaning quyi qismi"
+      ]
+    },
+    "ismoil-me": {
+      "title": "Ismoil-me",
+      "category": "Portfolio",
+      "role": "Frontend dasturchi",
+      "status": "Tugallangan",
+      "summary": "Grafik dizayner Ismoil Mahmudjonovning ishlari, xizmatlari va onlayn kurslarini namoyish qiluvchi portfolio sayti.",
+      "overview": "Ismoil Mahmudjonovning grafik dizayn faoliyatini tanishtiruvchi portfolio. Saytda dizayner haqida ma’lumot, tanlangan ishlar, mijozlar brendlari, kurslar va aloqa bo‘limlari jamlangan.",
+      "highlights": [
+        "Dizayner, tajribasi va xizmatlarini tanishtiruvchi bosh sahifa",
+        "Grafik ishlar karuseli va mijozlar brendlari galereyasi",
+        "Grafik dizayn kurslari hamda master-klass uchun alohida bo‘limlar",
+        "Navigatsiya, kursga o‘tish va aloqa havolalari"
+      ],
+      "captions": [
+        "Dizayner taqdimoti va bosh sahifa",
+        "Portfolio ishlari va mijozlar brendlari",
+        "Grafik dizayn kurslari katalogi",
+        "Master-klass dasturi va o‘quv natijalari"
+      ]
+    },
+    "shibuya": {
+      "title": "Shibuya Station",
+      "category": "Web3 landing sahifasi",
+      "role": "Frontend dasturchi",
+      "status": "Joylashtirilgan",
+      "summary": "Yapon va anime madaniyatidan ilhomlangan Shibuya Station piksel-art kolleksiyasi uchun taqdimot sayti.",
+      "overview": "Bitcoin tarmog‘idagi Shibuya Station piksel-art kolleksiyasi va Haru qahramonini tanishtiruvchi vizual sayt. Unda asosiy taqdimot, Shibuya Capital va Incubator bo‘limlari, brend rejalari hamda jamoa haqidagi ma’lumotlar bor.",
+      "highlights": [
+        "HOME, SHIBUYA CAPITAL va INCUBATOR bo‘limlari uchun navigatsiya va mobil menyu",
+        "Anime va piksel-art uslubidagi bosh ekran hamda kolleksiya taqdimoti",
+        "Haru qahramoni, uning hikoyasi va brend konsepti",
+        "Rivojlanish yo‘nalishlari va Core team bo‘limi",
+        "Ijtimoiy havolalar va yirik SHIBUYA STATION quyi qismi"
+      ],
+      "captions": [
+        "Bosh ekran va asosiy navigatsiya",
+        "Haru bilan tanishuv — bosh qahramon taqdimoti",
+        "Brend yo‘nalishlari va loyihalar",
+        "Core team va SHIBUYA STATION quyi qismi"
+      ]
+    }
+  }
+}

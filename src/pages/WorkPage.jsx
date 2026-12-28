@@ -1,7 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { PROJECTS } from '../data/projects';
+import Seo from '../components/Seo';
+import { getPageSeo } from '../data/seo';
 import { ProjectFrameFallback } from '../components/ProjectFrameFallback';
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -23,10 +26,13 @@ function usePrefersReducedMotion() {
 }
 
 export default function WorkPage() {
+	const { i18n, t } = useTranslation();
+	const lang = i18n.resolvedLanguage || i18n.language || 'uz';
 	const reducedMotion = usePrefersReducedMotion();
 
 	return (
 		<main className='wk-page'>
+			<Seo {...getPageSeo('work', lang)} />
 			<style>{css}</style>
 
 			<svg width='0' height='0' style={{ position: 'absolute' }} aria-hidden='true'>
@@ -50,7 +56,7 @@ export default function WorkPage() {
 					transition={{ duration: 0.38, ease: EASE }}
 				>
 					<div className='wk-heading-wrap'>
-						<h1 className='wk-heading'>SELECTED WORK</h1>
+						<h1 className='wk-heading'>{t('work.heading')}</h1>
 						<svg
 							viewBox='0 0 420 22'
 							preserveAspectRatio='none'
@@ -79,13 +85,13 @@ export default function WorkPage() {
 
 					<div className='wk-header-meta'>
 						<span className='wk-count-pill'>
-							{String(PROJECTS.length).padStart(2, '0')} PROJECTS
+							{t('work.projectCount', { count: String(PROJECTS.length).padStart(2, '0') })}
 						</span>
-						<p className='wk-hint'>Hover to preview • Click to open →</p>
+						<p className='wk-hint'>{t('work.hint')}</p>
 					</div>
 				</motion.header>
 
-				<section className='wk-grid' aria-label='Projects'>
+				<section className='wk-grid' aria-label={t('work.ariaLabel')}>
 					{PROJECTS.map((project, index) => (
 						<ProjectCard
 							key={project.id}
@@ -102,6 +108,10 @@ export default function WorkPage() {
 }
 
 function ProjectCard({ project, index, featured, reducedMotion }) {
+	const { t } = useTranslation();
+	const title = t(`projects.${project.id}.title`, { defaultValue: project.title });
+	const category = t(`projects.${project.id}.category`, { defaultValue: project.category });
+	const summary = t(`projects.${project.id}.summary`, { defaultValue: project.summary });
 	const frames = project.images?.length ? project.images : [''];
 	const totalFrames = frames.length;
 	const hasUrl = Boolean(project.url && project.url.trim());
@@ -167,7 +177,7 @@ function ProjectCard({ project, index, featured, reducedMotion }) {
 							>
 								{showFallback ? (
 									<ProjectFrameFallback
-										title={project.title}
+										title={title}
 										accent={project.accent}
 										frameIndex={i}
 										totalFrames={totalFrames}
@@ -175,7 +185,7 @@ function ProjectCard({ project, index, featured, reducedMotion }) {
 								) : (
 									<img
 										src={src}
-										alt={`${project.title} — ${i + 1}`}
+										alt={`${title} — ${i + 1}`}
 										className='wk-slide__img'
 										loading={index < 2 && i === 0 ? 'eager' : 'lazy'}
 										decoding='async'
@@ -205,14 +215,14 @@ function ProjectCard({ project, index, featured, reducedMotion }) {
 				<div className='wk-info'>
 					<div className='wk-info__top'>
 						<span className='wk-cat' style={{ backgroundColor: project.accent }}>
-							{project.category}
+							{category}
 						</span>
 						{project.year && <span className='wk-year'>{project.year}</span>}
 					</div>
 
-					<h2 className='wk-title'>{project.title}</h2>
+					<h2 className='wk-title'>{title}</h2>
 
-					{project.summary && <p className='wk-summary'>{project.summary}</p>}
+					{summary && <p className='wk-summary'>{summary}</p>}
 
 					{project.stack?.length > 0 && (
 						<div className='wk-stack'>
@@ -226,10 +236,10 @@ function ProjectCard({ project, index, featured, reducedMotion }) {
 
 					<div className='wk-footer'>
 						<span className='wk-cta'>
-							<span>View Case</span>
+							<span>{t('work.viewCase')}</span>
 							<ArrowRight />
 						</span>
-						{hasUrl && <span className='wk-live-dot'>LIVE</span>}
+						{hasUrl && <span className='wk-live-dot'>{t('work.live')}</span>}
 					</div>
 				</div>
 			</Link>

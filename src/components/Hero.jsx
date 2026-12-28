@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { SECTIONS } from '../data/sections';
 
 const TAB_TRANSITION = {
@@ -11,6 +12,7 @@ const TAB_TRANSITION = {
 };
 
 export default function Hero({ onSelectSection, skipReturnFlight = false }) {
+	const { t } = useTranslation();
 	const [layoutReady, setLayoutReady] = useState(!skipReturnFlight);
 
 	useEffect(() => {
@@ -20,7 +22,7 @@ export default function Hero({ onSelectSection, skipReturnFlight = false }) {
 	}, [layoutReady]);
 
 	return (
-		<section className='yk-hero' aria-label='Portfolio sections'>
+		<section className='yk-hero' aria-label={t('home.sectionsLabel')}>
 			<style>{css}</style>
 
 			<svg width='0' height='0' style={{ position: 'absolute' }} aria-hidden='true'>
@@ -76,7 +78,7 @@ export default function Hero({ onSelectSection, skipReturnFlight = false }) {
 								>
 									<span className='yk-folder__num'>{s.num}</span>
 									<span className='yk-folder__title'>
-										{s.title}
+										{t(`sections.${s.id}.title`)}
 										<svg
 											className='yk-folder__pencil'
 											viewBox='0 0 300 24'
@@ -97,8 +99,8 @@ export default function Hero({ onSelectSection, skipReturnFlight = false }) {
 									{s.sticker}
 								</span>
 								<span className='yk-folder__card'>
-									<span className='yk-folder__card-top'>{s.title}</span>
-									<span className='yk-folder__card-meta'>{s.meta}</span>
+									<span className='yk-folder__card-top'>{t(`sections.${s.id}.title`)}</span>
+									<span className='yk-folder__card-meta'>{t(`sections.${s.id}.meta`)}</span>
 								</span>
 							</span>
 						</Link>

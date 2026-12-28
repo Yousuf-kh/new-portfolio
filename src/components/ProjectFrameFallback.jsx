@@ -1,6 +1,8 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 export function ProjectFrameFallback({ title, accent, frameIndex, totalFrames }) {
+	const { t } = useTranslation();
 	const variant = frameIndex % 4;
 
 	return (
@@ -12,7 +14,8 @@ export function ProjectFrameFallback({ title, accent, frameIndex, totalFrames })
 				<span />
 				<span />
 				<em className='pf-fallback__label'>
-					FRAME {String(frameIndex + 1).padStart(2, '0')}/{String(totalFrames).padStart(2, '0')}
+					{t('project.frame')} {String(frameIndex + 1).padStart(2, '0')}/
+					{String(totalFrames).padStart(2, '0')}
 				</em>
 			</div>
 

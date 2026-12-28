@@ -153,7 +153,7 @@ export const PROJECTS = [
 		category: 'Portfolio',
 		year: '2026',
 		role: 'Frontend Developer',
-		status: 'Deployed',
+		status: 'Completed',
 		accent: '#9EF08A',
 		summary:
 			'Grafik dizayner Ismoil Mahmudjonovning ishlari, xizmatlari va onlayn kurslarini namoyish qiluvchi portfolio sayti.',

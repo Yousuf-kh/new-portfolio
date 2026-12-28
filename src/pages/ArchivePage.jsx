@@ -1,25 +1,27 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import PageShell from '../components/PageShell';
 import { ScrambleHeading } from '../components/ScrambleHeading';
-
-const ITEMS = [
-	{ year: '2026', title: 'ONLINE CHESS APP', stack: 'REACT / SUPABASE / VERCEL' },
-	{ year: '2026', title: 'HUMO ARENA 3D', stack: 'NEXT.JS / R3F / EXPRESS' },
-	{ year: '2026', title: 'PORTFOLIO SYSTEM', stack: 'REACT / TAILWIND / MOTION' },
-];
+import Seo from '../components/Seo';
+import { getPageSeo } from '../data/seo';
 
 export default function ArchivePage() {
+	const { i18n, t } = useTranslation();
+	const lang = i18n.resolvedLanguage || i18n.language || 'uz';
+	const items = t('archive.items', { returnObjects: true });
+
 	return (
 		<PageShell>
+			<Seo {...getPageSeo('archive', lang)} />
 			<div className='mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end'>
-				<ScrambleHeading text='ARCHIVE' className='text-4xl font-medium md:text-6xl' />
+				<ScrambleHeading text={t('archive.heading')} className='text-4xl font-medium md:text-6xl' />
 				<p className='max-w-sm font-mono text-xs leading-relaxed text-[#111111]/80'>
-					Eksperimentlar, prototiplar va avvalgi ishlar ro‘yxati.
+					{t('archive.description')}
 				</p>
 			</div>
 
 			<div className='divide-y divide-[#111111] border-y border-[#111111]'>
-				{ITEMS.map(item => (
+				{items.map(item => (
 					<div
 						key={item.title}
 						className='flex flex-col justify-between gap-2 py-5 font-mono text-xs uppercase tracking-[0.12em] transition-colors hover:bg-[#FFF1A8]/50 sm:flex-row sm:items-center sm:px-3'
