@@ -37,7 +37,7 @@
     "description": "Tajriba loyihalari, prototiplar va avvalgi ishlar to‘plami.",
     "items": [
       { "year": "2026", "title": "ONLAYN SHAXMAT", "stack": "REACT / SUPABASE / VERCEL" },
-      { "year": "2026", "title": "HUMO ARENA 3D", "stack": "NEXT.JS / R3F / EXPRESS" },
+      { "year": "2026", "title": "HUMO ARENA 3D", "stack": "THREE.JS / WEBGL / BLENDER" },
       { "year": "2026", "title": "PORTFOLIO TIZIMI", "stack": "REACT / TAILWIND / MOTION" }
     ]
   },
@@ -188,20 +188,21 @@
       "title": "Humo Arena 3D",
       "category": "3D veb-ilova",
       "role": "Full-Stack va 3D dasturchi",
-      "status": "Jarayonda",
-      "summary": "Toshkentdagi Humo Arena uchun interaktiv 3D tadbir va chipta ko‘rish ilovasi — xokkey, konsert va MMA rejimlari hamda o‘rindiqdan ko‘rinish.",
-      "overview": "Humo Arena majmuasini 1 unit = 1 metr masshtabda brauzerda ko‘rsatish va chipta tanlash jarayonini qulay qilish uchun ishlab chiqilgan veb-ilova. Foydalanuvchi arenaning uch xil holatini almashtirishi, tom kesmasi orqali ichki qavatlarni ko‘rishi va tanlangan o‘rindiqdan sahnani tekshirishi mumkin.",
+      "status": "Tugallangan",
+      "summary": "Toshkentdagi Humo Arena uchun 3D konsept: tribuna, blok va o‘rindiqni tanlash, joydan ko‘rinish, VIP-lojalar hamda kun va tun rejimi.",
+      "overview": "Brauzerda ishlaydigan 3D konsept, arenaning rasmiy sayti emas. Tashqi ko‘rinishda arenani bosganda tom ochiladi, so‘ng foydalanuvchi tribuna, blok va o‘rindiqni tanlaydi, maydonni aynan shu joydan ko‘radi va demo chiptani savatga qo‘shadi. Narxlar va o‘yin shartli.",
       "highlights": [
-        "187 × 104 × 40 m arena modeli, 60 × 26 m muz maydoni va radiusli tom konstruksiyasi",
-        "InstancedMesh orqali taxminan 12 500 o‘rindiq va har bir joydan birinchi shaxs ko‘rinishi",
-        "Xokkey, konsert va MMA sahna rejimlari hamda GLB/Draco yuklagichi",
-        "Socket.io orqali jonli bandlik, 10 daqiqalik bron va demo Click/Payme to‘lovi bilan QR chipta"
+        "190 × 105 m o‘lchamdagi arena modeli va ravon ochiladigan tom",
+        "10 758 ta o‘rindiq, 36 ta blok va har bir joydan ko‘rinish",
+        "Ichini aylanib ko‘rish va kreslo tanlash mumkin bo‘lgan 2 ta VIP-loja",
+        "Kun va tun rejimi, HDR yorug‘lik va muzdagi akslar",
+        "Savat va QR-kodli demo chipta"
       ],
       "captions": [
-        "Tashqi ko‘rinish va umumiy 3D sahna",
-        "Tom kesmasi va ichki tribuna qavatlari",
-        "O‘rindiqdan birinchi shaxs ko‘rinishi",
-        "Chipta tanlash va QR chipta oqimi"
+        "Tungi tashqi ko‘rinish",
+        "Tomi ochilgan arena va tribunalar",
+        "Blokda o‘rindiq tanlash",
+        "Tanlangan o‘rindiqdan ko‘rinish"
       ]
     },
     "online-shaxmat": {
@@ -301,6 +302,27 @@
         "Haru bilan tanishuv — bosh qahramon taqdimoti",
         "Brend yo‘nalishlari va loyihalar",
         "Core team va SHIBUYA STATION quyi qismi"
+      ]
+    },
+    "air-strings": {
+      "title": "Havodagi torlar",
+      "category": "Interaktiv musiqa",
+      "role": "Frontend dasturchi",
+      "status": "Tugallangan",
+      "summary": "Veb-kamera oldida qo‘l bilan chalinadigan musiqa asbobi: havoda nurli tor tortasiz va uni barmoq bilan chalasiz.",
+      "overview": "Brauzerdagi musiqa asbobi. Kamera ikki qo‘lning harakatini kuzatadi: barmoqlarni jipslab, qo‘llarni ikki tomonga yozsangiz, oralarida tor paydo bo‘ladi. Tor qancha uzun bo‘lsa, tovush shuncha past. Kamerasiz, sichqoncha yoki sensor bilan ham chalish mumkin. Kamera tasviri qurilmadan tashqariga chiqmaydi.",
+      "highlights": [
+        "MediaPipe yordamida har bir qo‘lda 21 ta nuqtani real vaqtda kuzatish",
+        "Ikki qo‘l bilan tor tortish, uchidan ushlab notani o‘zgartirish",
+        "Audio fayllarsiz, kod orqali yaratiladigan tor tovushi (Karplus–Strong)",
+        "Tor tebranishi, uchqunlar va imo-ishoralar jurnali",
+        "Sichqoncha va sensor uchun kamerasiz rejim"
+      ],
+      "captions": [
+        "Boshlang‘ich ekran",
+        "Torlarni chalish va imo-ishoralar jurnali",
+        "Tor uchini tortib notani o‘zgartirish",
+        "O‘z torlaringizdan tuzilgan asbob"
       ]
     }
   }

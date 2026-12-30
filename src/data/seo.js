@@ -53,14 +53,14 @@ export const PAGES_SEO = {
 		uz: {
 			title: 'Tanlangan loyihalar (Work) — Yusuf Khamdamov',
 			description:
-				'Yusuf Khamdamov yaratgan veb-ilovalar va saytlar: Humo Arena 3D, Online Shaxmat, Quiz, Master-klass, Ismoil-me va Shibuya Station.',
+				'Yusuf Khamdamov yaratgan veb-ilovalar va saytlar: Humo Arena 3D, Online Shaxmat, Quiz, Master-klass, Ismoil-me, Shibuya Station va Havodagi torlar.',
 			keywords:
 				'Yusuf Khamdamov loyihalari, veb portfolio, Humo Arena 3D, Online Shaxmat, React loyihalar, Next.js keyslar, frontend portfolio Toshkent',
 		},
 		ru: {
 			title: 'Проекты и кейсы (Work) — Юсуф Хамдамов',
 			description:
-				'Избранные проекты Юсуфа Хамдамова: Humo Arena 3D, Online Shaxmat, Quiz, Master-klass, Ismoil-me и Shibuya Station — обзор, функции и стек.',
+				'Избранные проекты Юсуфа Хамдамова: Humo Arena 3D, Online Shaxmat, Quiz, Master-klass, Ismoil-me, Shibuya Station и «Струны из воздуха» — обзор, функции и стек.',
 			keywords:
 				'проекты Юсуфа Хамдамова, кейсы веб-разработки, Humo Arena 3D, онлайн шахматы Supabase, React портфолио, лендинги и веб-приложения',
 		},
@@ -152,18 +152,18 @@ export const PROJECTS_SEO = {
 		path: '/work/humo-arena-3d',
 		ogImage: '/og/humo-arena-3d.jpg',
 		uz: {
-			title: 'Humo Arena 3D — Interaktiv 3D chipta tizimi | Yusuf Khamdamov',
+			title: 'Humo Arena 3D — Interaktiv 3D joy tanlash | Yusuf Khamdamov',
 			description:
-				'Toshkentdagi Humo Arena uchun Three.js va Next.js asosidagi 3D sahna: Xokkey, Konsert, MMA rejimlari va o‘rindiqdan birinchi shaxs ko‘rinishi.',
+				'Toshkentdagi Humo Arena uchun Three.js asosidagi 3D konsept: tribuna va o‘rindiq tanlash, joydan ko‘rinish, VIP-lojalar, kun va tun rejimi.',
 			keywords:
-				'Humo Arena 3D, Three.js Toshkent, React Three Fiber, 3D chipta tanlash, Next.js 3D sayt, interaktiv arena',
+				'Humo Arena 3D, Three.js Toshkent, WebGL, 3D joy tanlash, Blender 3D sayt, interaktiv arena',
 		},
 		ru: {
-			title: 'Humo Arena 3D — Интерактивный 3D-сервис билетов | Юсуф Хамдамов',
+			title: 'Humo Arena 3D — Интерактивный 3D-выбор мест | Юсуф Хамдамов',
 			description:
-				'3D-веб-приложение для Humo Arena в Ташкенте на Next.js и Three.js: режимы хоккея, концерта и MMA, вид с места и онлайн-бронирование.',
+				'3D-концепт Humo Arena в Ташкенте на Three.js: выбор трибуны и места, вид с кресла, VIP-ложи, режимы дня и ночи.',
 			keywords:
-				'Humo Arena 3D, Three.js Ташкент, React Three Fiber, 3D выбор мест, интерактивная арена, Next.js проект',
+				'Humo Arena 3D, Three.js Ташкент, WebGL, 3D выбор мест, интерактивная арена, Blender',
 		},
 	},
 
@@ -259,6 +259,25 @@ export const PROJECTS_SEO = {
 				'Промо-сайт пиксель-арт коллекции Shibuya Station в стиле аниме и японской культуры: история Haru, разделы Capital и Incubator.',
 			keywords:
 				'Shibuya Station, сайт пиксель-арт коллекции, аниме веб-дизайн, Haru, Web3 лендинг, Юсуф Хамдамов',
+		},
+	},
+
+	'air-strings': {
+		path: '/work/air-strings',
+		ogImage: '/og/air-strings.jpg',
+		uz: {
+			title: 'Havodagi torlar — Qo‘l bilan chalinadigan asbob | Yusuf Khamdamov',
+			description:
+				'Veb-kamera oldida qo‘l harakati bilan chalinadigan brauzerdagi musiqa asbobi. MediaPipe, Canvas va Web Audio API asosida yaratilgan.',
+			keywords:
+				'Havodagi torlar, qo‘l harakatini kuzatish, MediaPipe, Web Audio API, interaktiv musiqa, Yusuf Khamdamov',
+		},
+		ru: {
+			title: 'Струны из воздуха — Музыка руками через камеру | Юсуф Хамдамов',
+			description:
+				'Музыкальный инструмент в браузере, на котором играют руками перед веб-камерой. Сделан на MediaPipe, Canvas и Web Audio API.',
+			keywords:
+				'струны из воздуха, отслеживание рук, MediaPipe, Web Audio API, интерактивная музыка, Юсуф Хамдамов',
 		},
 	},
 };
